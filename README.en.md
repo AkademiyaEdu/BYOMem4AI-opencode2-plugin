@@ -49,3 +49,7 @@ Enable [HTTP mode](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en
   ],
 }
 ```
+
+## LICENSE
+
+See [LICENSE](./LICENSE).
