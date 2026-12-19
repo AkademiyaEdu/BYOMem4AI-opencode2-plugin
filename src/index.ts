@@ -1,20 +1,20 @@
 import { Plugin } from "@opencode/plugin"
+import { createApi } from "./api"
+import { setupMemory } from "./memory"
 
 export default Plugin.define({
   id: "byomem4ai",
-  setup(ctx) {
+  async setup(ctx) {
     const { url, source, token } = ctx.options
     if (typeof url !== "string" || !url.trim() || typeof source !== "string" || !source.trim()) {
       throw new Error("BYOMem4AI requires options.url and options.source")
     }
 
-    const endpoint = new URL(url)
-    endpoint.pathname = endpoint.pathname.replace(/\/+$/, "") + "/api/index-jobs"
-    const headers = new Headers({ "Content-Type": "application/json" })
-    if (token) headers.set("Authorization", `Bearer ${token.trim()}`)
-
     const controller = new AbortController()
     const { signal } = controller
+    const api = createApi(url, token, signal)
+    await setupMemory(ctx, api, signal)
+
     // Match the events OpenCode projects into SQLite idle messages.
     const events = ctx.event.subscribe({
       types: ["session.execution.succeeded", "session.execution.failed", "session.execution.interrupted"],
@@ -27,13 +27,7 @@ export default Plugin.define({
         if (type === "session.execution.interrupted" && data.reason === "shutdown") continue
 
         try {
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ source, session_id: data.sessionID }),
-            signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
-          })
-          if (!response.ok) throw new Error(`HTTP ${response.status}`)
+          await api.enqueue(source, data.sessionID)
         } catch (error) {
           if (signal.aborted) return
           console.warn(`BYOMem4AI: failed to enqueue ${data.sessionID}`, error)
