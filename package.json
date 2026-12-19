@@ -1,11 +1,26 @@
 {
   "name": "opencode-byomem4ai",
-  "version": "0.1.0",
+  "description": "A OpenCode2 plugin for BYOMem4AI",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkademiyaEdu/BYOMem4AI-opencode2-plugin.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "ai",
+    "memory",
+    "mcp"
+  ],
+  "version": "1.0.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "dependencies": {
     "@opencode/plugin": "^2.5.1"
   }
