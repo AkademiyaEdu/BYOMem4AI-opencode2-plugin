@@ -1,0 +1,12 @@
+{
+  "name": "opencode-byomem4ai",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": ["src"],
+  "dependencies": {
+    "@opencode/plugin": "^2.5.1"
+  }
+}
