@@ -1,5 +1,8 @@
 # BYOMem4AI for OpenCode 2
 
+| [简体中文](./README.md) | English |
+| ----------------------- | ------- |
+
 <div align="center">
 
 A plugin that brings extra [BYOMem4AI](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md) features to OpenCode 2
@@ -8,10 +11,10 @@ A plugin that brings extra [BYOMem4AI](https://github.com/AkademiyaEdu/BYOMem4AI
 
 ## Features
 
-| Feature | What the plugin does | Server setup |
-| --- | --- | --- |
-| Automatic memory injection | Adds selected memories and catalogs to the system prompt in new sessions and refreshes them after context compaction. | [Long-term memory](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md#long-term-memory) |
-| Incremental indexing | Asks BYOMem4AI to update the session’s vector index after each turn so you can search new messages without waiting 60 seconds. | [Conversation history](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md#conversation-history) and [Search](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md#search) |
+| Feature                    | What the plugin does                                                                                                           | Server setup                                                                                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Automatic memory injection | Adds selected memories and catalogs to the system prompt in new sessions and refreshes them after context compaction.          | [Long-term memory](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md#long-term-memory)                                                                                               |
+| Incremental indexing       | Asks BYOMem4AI to update the session’s vector index after each turn so you can search new messages without waiting 60 seconds. | [Conversation history](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md#conversation-history) and [Search](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md#search) |
 
 ## Installation
 
