@@ -1,9 +1,9 @@
 # BYOMem4AI for OpenCode 2
 
+<div align="center">
+
 | 简体中文 | [English](./README.en.md) |
 | -------- | ------------------------- |
-
-<div align="center">
 
 [BYOMem4AI](https://github.com/AkademiyaEdu/BYOMem4AI) 为 OpenCode 2 提供额外功能的插件
 

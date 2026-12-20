@@ -1,9 +1,9 @@
 # BYOMem4AI for OpenCode 2
 
+<div align="center">
+
 | [简体中文](./README.md) | English |
 | ----------------------- | ------- |
-
-<div align="center">
 
 A plugin that brings extra [BYOMem4AI](https://github.com/AkademiyaEdu/BYOMem4AI/blob/main/README.en.md) features to OpenCode 2
 
