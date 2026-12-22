@@ -1,6 +1,7 @@
 import { Plugin } from "@opencode/plugin"
 import { createApi } from "./api"
 import { setupMemory } from "./memory"
+import { setupTools } from "./tools"
 
 export default Plugin.define({
   id: "byomem4ai",
@@ -13,6 +14,7 @@ export default Plugin.define({
     const controller = new AbortController()
     const { signal } = controller
     const api = createApi(url, token, signal)
+    await setupTools(ctx)
     await setupMemory(ctx, api, signal)
 
     // Match the events OpenCode projects into SQLite idle messages.
