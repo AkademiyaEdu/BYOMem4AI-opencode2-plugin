@@ -17,13 +17,19 @@ export default Plugin.define({
     await setupTools(ctx)
     await setupMemory(ctx, api, signal)
 
-    // Match the events OpenCode projects into SQLite idle messages.
     const events = ctx.event.subscribe({
-      types: ["session.execution.succeeded", "session.execution.failed", "session.execution.interrupted"],
+      types: [
+        // Match the events OpenCode projects into SQLite idle messages.
+        "session.execution.succeeded",
+        "session.execution.failed",
+        "session.execution.interrupted",
+        // Refreshing a missing session removes its indexed turns.
+        "session.deleted",
+      ],
       signal,
     })
 
-    async function watchIdle() {
+    async function watchSessions() {
       for await (const { type, data } of events) {
         // Shutdown suspends the turn for a later resume.
         if (type === "session.execution.interrupted" && data.reason === "shutdown") continue
@@ -37,8 +43,8 @@ export default Plugin.define({
       }
     }
 
-    void watchIdle().catch((error) => {
-      if (!signal.aborted) console.error("BYOMem4AI: idle subscription failed", error)
+    void watchSessions().catch((error) => {
+      if (!signal.aborted) console.error("BYOMem4AI: session subscription failed", error)
     })
     return () => controller.abort()
   },
